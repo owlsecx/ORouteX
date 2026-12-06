@@ -1,59 +1,130 @@
-# 🦉 ORouteX
+<h1 align="center">🦉 ORouteX</h1>
+
+<p align="center"><b>Routing Protocol Attack Suite</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OAttack%20/%20Offensive-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-GPL--2.0-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OAttack%20%20%2F%20%20Offensive-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--2.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **ORouteX** — Routing Protocol Attack Suite
+<p align="center">
+  <a href="https://github.com/owlsecx/ORouteX/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — Use ORouteX only on systems and networks you own
+> or have explicit written permission to test. Unauthorised use is illegal.
 
 ---
 
 ## 📌 Overview
 
-ORouteX is a routing-protocol security testing suite for Linux. It bundles modules for CDP, HSRP, IGRP, OSPF and RIP manipulation, ARP spoofing and network scanning, intended for authorised testing. It runs in a safe dry-run mode by default and requires explicit confirmation before transmitting live packets.
+> 🔓 **ORouteX is fully open source.** The complete source code is published in
+> this repository under the GNU GPL-2.0. Nothing is hidden: read it, build it, audit it.
+
+ORouteX is a routing-protocol security testing suite for Linux. It bundles modules for CDP, HSRP, IGRP, OSPF and RIP manipulation, ARP spoofing and network scanning. It stays in a safe dry-run mode by default and requires `--i-am-authorized` plus typed confirmation before transmitting live packets.
 
 ---
 
+## 💭 Why I built this
+
+Routing-protocol abuse still works in labs and some production nets, and I wanted one suite that covers the classic CDP / HSRP / OSPF / RIP / ARP paths with a hard dry-run default so I never fire a live packet by accident.
+
+— Khaled.s.Haddad
+
+---
 ## ✨ Features
 
-- Routing-protocol modules for CDP, HSRP, IGRP, OSPF and RIP
-- ARP cache poisoning / MITM module
-- ICMP host discovery with threaded TCP port scanning
-- Session logging for recording and replaying scans
-- Direct module launch from the command line
-- Safe dry-run mode by default with an explicit live-transmission authorization flag
+- Modules: CDP Spoof, HSRP Hijack, IGRP Injection, OSPF Injection, RIP Poisoning
+- ARP Spoof (classic cache poisoning / MITM)
+- Netmass Scanner — ICMP discovery + threaded TCP port scan
+- Session Logger — view and export the current session log
+- Direct module launch via `--module N` (1–8)
+- SAFE dry-run by default; live TX needs `--i-am-authorized` + typed confirmation
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- **No Python installation needed** — runs as a standalone executable
+- From source: Python 3.8+ and [Scapy](https://scapy.net/) (`pip install scapy`)
+- Optional: `netifaces`
+- Live capture / raw sockets typically need **root** (`sudo`)
+
+---
+
+## 📥 Install / Download
+
+**Prebuilt Linux x86-64 binary** — download `ORouteX` from the
+[v1.0 release](https://github.com/owlsecx/ORouteX/releases/tag/v1.0):
+
+```bash
+chmod +x ORouteX
+sudo ./ORouteX
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/owlsecx/ORouteX.git
+cd ORouteX
+pip install scapy
+sudo python3 ORouteX.py
+```
 
 ---
 
 ## 🚀 Usage
 
+Launch with no arguments for the interactive menu:
+
 ```bash
-./ORouteX
-./ORouteX --module 7
-./ORouteX --module 4 --i-am-authorized
+sudo ./ORouteX
+sudo ./ORouteX --module 7
+sudo ./ORouteX --module 4 --i-am-authorized
 ./ORouteX --help
 ```
 
 ---
 
+## 🗂️ Project layout
+
+```
+ORouteX.py     single-file source (routing-protocol modules + interactive menu)
+LICENSE        GNU GPL-2.0 (verbatim)
+```
+
+---
+
+## 🔍 Transparency
+
+ORouteX is fully open source: the complete code is in this repository, so you can
+read exactly what it does. **No telemetry, no analytics, no licence check-in.**
+This tool links against [Scapy](https://scapy.net/) (GPL-2.0), so the tool as a
+whole is distributed under GPL-2.0.
+
+Release signing, GPL compliance and vulnerability reporting:
+[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+
+---
+
+## 🤝 Feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/owlsecx/ORouteX/issues). Pull requests are welcome.
+
+---
+
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
+ORouteX is part of the **OwlSec Toolkit**: 275+ original security and privacy
+tools, shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 🔗 [owlsec.org](https://owlsec.org)
 
@@ -61,33 +132,12 @@ This tool is part of the **OwlSec** suite — a collection of 275+ security and 
 
 ## ©️ License
 
-**GNU General Public License v2.0** — © 2026 Owlsec LLC
+© 2026 Khaled.s.Haddad / Owlsec LLC
 
-This tool links against [Scapy](https://scapy.net/) (GPL-2.0), so the tool as a whole is distributed under GPL-2.0. Its full source code is published in this repository (`ORouteX.py`).
+Released under the [GNU General Public License v2.0](LICENSE).
 
-> Other OwlSec tools are separate, independent programs and remain proprietary. This license applies only to this repository.
+This tool links against Scapy (GPL-2.0), so the tool as a whole is distributed
+under GPL-2.0. Its full source code is published in this repository (`ORouteX.py`).
 
----
-
-## 🔍 Verification & Transparency
-
-This tool is closed-source. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./ORouteX --help   # watch every network call
-firejail --net=none ./ORouteX --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+> Other OwlSec tools are separate, independent programs and remain under their
+> own licences. This licence applies only to this repository.
